@@ -1,0 +1,85 @@
+{
+  "name": "IPWho Is Lookup Scraper",
+  "description": "Collect ipwho.is records and export ip address, success, type, continent, continent code, country as structured JSON, CSV or Excel data.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-ipwho-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://apify.com/benthepythondev/ipwho-is-lookup-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "ipwho.lookup_ip",
+      "name": "Look up an IP address",
+      "description": "Look up one public IPv4 or IPv6 address on ipwho.is and return a normalized record with address type, continent, country, region, city, latitude, longitude, EU flag, postal code, calling code, capital, borders, flag image, connection ASN, organization and ISP, timezone, source and scrape timestamp. Maps directly to the Apify Actor input schema: ipAddress and maxResults from 1 to 1000.",
+      "tags": [
+        "ip-lookup",
+        "geolocation",
+        "asn",
+        "ipwhois",
+        "ip-intelligence",
+        "apify"
+      ],
+      "examples": [
+        "Look up 8.8.8.8",
+        "What country and ASN does 1.1.1.1 belong to?",
+        "{\"ipAddress\": \"8.8.8.8\", \"maxResults\": 3}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "ipwho.batch_lookup",
+      "name": "Look up multiple IP addresses",
+      "description": "Look up one to ten public IPv4 or IPv6 addresses in one task. The server runs the Apify Actor once per address, merges the normalized ipwho.is records into one items array, and reports a per-address failures list and run metadata. Duplicate addresses are looked up once.",
+      "tags": [
+        "ip-lookup",
+        "batch",
+        "bulk",
+        "geolocation",
+        "asn",
+        "apify"
+      ],
+      "examples": [
+        "Look up 8.8.8.8, 1.1.1.1 and 2001:4860:4860::8888",
+        "Bulk lookup these IP addresses: 8.8.8.8 1.1.1.1",
+        "{\"skill\": \"ipwho.batch_lookup\", \"ipAddresses\": [\"8.8.8.8\", \"1.1.1.1\"], \"maxResults\": 3}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-cg2b8TZTWJcqbYO58-Nhti9fK3fO-ipwho-is-lookup-scraper.png"
+}

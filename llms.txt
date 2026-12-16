@@ -1,0 +1,53 @@
+# IPWho Is Lookup Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the IPWho Is Lookup Scraper Apify Actor. It returns normalized ipwho.is geolocation, ASN, organization, ISP and timezone records for IPv4 and IPv6 addresses.
+
+## What it is
+
+IPWho Is Lookup Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/ipwho-is-lookup-scraper. Agents discover it at `/.well-known/agent-card.json`, read its two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `ipwho.lookup_ip`: look up one public IPv4 or IPv6 address. Returns one normalized record with ip_address, success, type, continent, continent_code, country, country_code, region, city, latitude, longitude, is_eu, postal, calling_code, capital, borders, flag_img, connection_asn, connection_org, connection_isp, timezone_id, source and scraped_at.
+- `ipwho.batch_lookup`: look up one to ten IPv4 or IPv6 addresses in one task. The server runs the Actor once per address, merges the records into one items array, and reports per-address run metadata and failures.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-ipwho-a2a.git
+cd apify-ipwho-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Input limits: maxResults 1 to 1000 per Actor run; batch tasks accept 1 to 10 addresses.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful lookup runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Pricing: $0.00005 per Actor start and $0.003 per record on the Apify Free plan, lower on higher Apify plans.
+- Product page and live pricing: https://apify.com/benthepythondev/ipwho-is-lookup-scraper
+- Source: https://github.com/benthepythondev00/apify-ipwho-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"ipAddress":"8.8.8.8","maxResults":3}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or ipwho.is.
